@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мега кухня · Локальные парсеры</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Главная"><span class="brand-mark">мк</span><span>Мега кухня<span class="brand-caption">Локальные парсеры</span></span></a>
+    <span class="local-label">На вашем компьютере</span>
+  </header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">РАБОЧАЯ ПАНЕЛЬ</p><h1>Соберите нужные данные</h1><p class="intro">Каталог, цены и карточки товаров с mega-kuhnya.ru.</p></div><div class="catalog-stat"><strong id="product-count">—</strong><span>товаров в каталоге</span></div></div>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <div class="workspace">
+      <section class="panel tasks" aria-labelledby="tasks-heading">
+        <div class="panel-heading"><h2 id="tasks-heading">Запустить парсер</h2><span class="muted">Одна задача за раз</span></div>
+        <div class="task-row"><span class="task-icon">↻</span><div><h3>Обновить каталог</h3><p>Найти ссылки на товары в трёх разделах сайта.</p></div><button data-action="refresh" disabled>Обновить</button></div>
+        <div class="task-row"><span class="task-icon">₽</span><div><h3>Проверить цены</h3><p>Сравнить с сохранёнными ценами и выгрузить изменения в CSV.</p></div><button data-action="prices" disabled>Проверить</button></div>
+        <div class="task-row"><span class="task-icon">▤</span><div><h3>Собрать карточки</h3><p>Описания, характеристики и ссылки на фото в CSV и Excel.</p></div><button class="primary" data-action="full" disabled>Собрать</button></div>
+        <div class="trial"><div><h3>Сначала попробовать</h3><p>Собрать 10 товаров в отдельную папку.</p></div><button data-action="pilot" disabled>Пробный сбор</button></div>
+        <details class="settings" open>
+          <summary>Настройки сбора</summary>
+          <fieldset id="options" disabled>
+            <div class="fields"><label>Потоки<select id="workers"><option value="1">1 · спокойно</option><option value="2">2</option><option value="4" selected>4 · обычно</option><option value="6">6</option><option value="8">8</option></select></label><label>Лимит товаров<input id="limit" type="number" min="0" max="100000" step="1" value="0"><span class="field-hint">0 — без ограничения</span></label></div>
+            <p class="field-hint">Лимит применяется к ценам и карточкам. Для пробного сбора 0 означает 10 товаров.</p>
+            <label class="check"><input id="photos" type="checkbox"><span>Скачивать фотографии при сборе карточек<small>Может занять много места. Ссылки на фото сохраняются всегда.</small></span></label>
+            <label class="check"><input id="new-import" type="checkbox"><span>Собирать Excel новых товаров после проверки цен<small>Дополнительный сбор описаний и характеристик.</small></span></label>
+          </fieldset>
+        </details>
+      </section>
+      <aside class="panel status-panel" aria-labelledby="status-heading">
+        <div class="panel-heading"><h2 id="status-heading">Выполнение</h2><span id="status-badge" class="badge">Подключение</span></div>
+        <div class="status-body" aria-live="polite"><div class="status-symbol" aria-hidden="true">◷</div><h3 id="job-title">Подключаемся к приложению</h3><p id="job-stage">Загружаем состояние…</p><progress id="progress" max="100" value="0" aria-label="Прогресс задачи"></progress><div class="progress-meta"><span id="job-count">—</span><span id="elapsed">—</span></div></div>
+        <button id="stop" class="stop" hidden>Остановить задачу</button>
+        <div class="status-note">Окно браузера можно закрыть: сбор продолжится, пока открыто окно запуска приложения.</div>
+        <details class="journal"><summary>Журнал выполнения</summary><pre id="logs" tabindex="0">Журнал пока пуст.</pre></details>
+      </aside>
+    </div>
+    <section class="panel results" aria-labelledby="results-heading"><div class="panel-heading"><div><h2 id="results-heading">Результаты</h2><p class="muted">Файлы сохраняются в папке data рядом с приложением.</p></div><button data-action="export" disabled>Подготовить Excel для импорта</button></div><div id="file-list" class="file-list"><p class="empty">Здесь появятся готовые CSV и Excel.</p></div></section>
+    <footer><span>Без Telegram и серверного деплоя</span><span>Для сбора данных нужен интернет</span></footer>
+  </main>
+</body>
+</html>
